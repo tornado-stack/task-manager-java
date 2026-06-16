@@ -69,9 +69,7 @@ public class Main {
         System.out.println("-------------------------------");
     }
 
-    // ========================
-    //   1. Добавить сотрудника
-    // ========================
+
     private static void addEmployee() {
         System.out.println("--- Добавление сотрудника ---");
         System.out.print("Имя сотрудника: ");
@@ -90,9 +88,7 @@ public class Main {
         service.addEmployee(employee);
     }
 
-    // ========================
-    //   2. Создать задачу
-    // ========================
+
     private static void createTask() {
         System.out.println("--- Создание задачи ---");
         System.out.print("Название задачи: ");
@@ -115,9 +111,7 @@ public class Main {
         service.addTask(task);
     }
 
-    // ========================
-    //   3. Назначить задачу
-    // ========================
+
     private static void assignTask() {
         System.out.println("--- Назначение задачи ---");
         if (service.getAllTasks().isEmpty()) {
@@ -143,9 +137,7 @@ public class Main {
         service.assignTask(taskId, employeeId);
     }
 
-    // ========================
-    //   4. Изменить статус задачи
-    // ========================
+
     private static void updateTaskStatus() {
         System.out.println("--- Изменение статуса задачи ---");
         if (service.getAllTasks().isEmpty()) {
@@ -169,9 +161,7 @@ public class Main {
         service.updateStatus(taskId, newStatus);
     }
 
-    // ========================
-    //   5. Задачи сотрудника
-    // ========================
+
     private static void showTasksByEmployee() {
         System.out.println("--- Задачи сотрудника ---");
         if (service.getAllEmployees().isEmpty()) {
@@ -196,9 +186,7 @@ public class Main {
         }
     }
 
-    // ========================
-    //   6. Задачи по статусу
-    // ========================
+
     private static void showTasksByStatus() {
         System.out.println("--- Задачи по статусу ---");
         TaskStatus status = readStatus();
@@ -215,9 +203,7 @@ public class Main {
         }
     }
 
-    // ========================
-    //   7. Статистика
-    // ========================
+
     private static void showStatistics() {
         System.out.println("--- Статистика по задачам ---");
 
@@ -228,7 +214,6 @@ public class Main {
             System.out.println("  " + status + ": " + counts.get(status));
         }
 
-        // Задачи с HIGH приоритетом
         List<Task> highPriority = service.getHighPriorityTasks();
         System.out.println("\nЗадачи с HIGH приоритетом (" + highPriority.size() + "):");
         if (highPriority.isEmpty()) {
@@ -239,7 +224,6 @@ public class Main {
             }
         }
 
-        // Сотрудник с наибольшим числом незавершённых задач
         Employee busiest = service.getEmployeeWithMostUnfinishedTasks();
         System.out.println("\nСотрудник с наибольшим числом незавершённых задач:");
         if (busiest == null) {
@@ -264,9 +248,7 @@ public class Main {
         }
     }
 
-    // ========================
-    //   Вспомогательные методы
-    // ========================
+
 
     private static void printAllTasks() {
         System.out.println("Список задач:");
